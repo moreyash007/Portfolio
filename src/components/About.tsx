@@ -6,16 +6,16 @@ import { SectionHeading } from "./SectionHeading";
 
 const principles = [
   {
-    title: "Ship it small",
-    body: "Narrow, working slices beat big-bang releases. Every change should be reviewable in one sitting.",
+    title: "Triage first",
+    body: "Work out what is critical before touching anything, then escalate early with the facts already gathered.",
   },
   {
-    title: "Own the whole path",
-    body: "From the click to the query plan. Knowing both ends is what makes the middle simple.",
+    title: "Write it down",
+    body: "Every incident gets its findings and fix documented, so the next similar case is resolved faster.",
   },
   {
-    title: "Performance is UX",
-    body: "A fast interface feels considered. Budgets and measurements, not vibes.",
+    title: "Understand the system",
+    body: "Having built APIs and CRMs, I know what sits behind the ticket, which makes the root cause easier to find.",
   },
 ];
 

@@ -22,8 +22,8 @@ export function Work() {
       className="container-wide px-6 py-24 sm:px-8 sm:py-32"
     >
       <SectionHeading eyebrow="02 — Work" title="Things I've built." id="work-heading">
-        A few projects that show how I think about structure, performance, and
-        the details users actually feel.
+        Development projects alongside the support work: they show I
+        understand the systems behind the tickets.
       </SectionHeading>
 
       <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2">

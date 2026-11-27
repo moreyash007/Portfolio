@@ -8,8 +8,8 @@
 export const profile = {
   name: "Yash More",
   /** Shown under your name in the hero. */
-  role: "Full-Stack Developer",
-  location: "India",
+  role: "IT Service Desk Analyst",
+  location: "Pune, India",
   /**
    * The email address is deliberately NOT here — it would end up in the static
    * HTML for scrapers. It lives server-side in ENQUIRY_TO_EMAIL and is only
@@ -29,23 +29,23 @@ export const profile = {
    * Big statement at the top of the page. Keep it to one line if you can.
    * Supports **bold** and ==highlight== anywhere in the copy on this page.
    */
-  tagline: "I build web apps that stay **fast** when the network doesn't.",
+  tagline: "I'm the **first point of contact** when something breaks, or looks wrong.",
   /** One line under the tagline. Context, not a second pitch. */
-  taglineSub: "Interface to database — ==one person, whole stack==.",
+  taglineSub:
+    "Service desk, technical support and endpoint security — ==triaged, tracked, resolved==.",
   /**
-   * About copy. Written to sound like you without claiming anything specific
-   * I couldn't verify — no invented employers, dates, or numbers. Swap in your
-   * own details (the project that hooked you, the stack you actually reach for)
-   * and it'll read as unmistakably yours.
+   * About copy, drawn from the resume's summary and work experience — every
+   * claim here appears there. Shift/location availability is deliberately
+   * limited to what the resume says.
    */
   about: [
-    "I like following a problem **the whole way through** — from the first rough sketch of an interface down to the query that makes it fast. I started out chasing the thrill of making something appear on a screen. I stayed for the harder part: ==making it hold up once real people are using it==.",
-    "Most of what I build starts small and deliberately unfinished. I'd rather **ship a narrow slice that works end to end** than polish something nobody has touched yet. Same instinct in the code: clear names over clever ones, and a real reason for every dependency.",
-    "The details I care about are the ones people feel but never name — how fast a page settles, whether a form says what actually went wrong. ==Performance and accessibility aren't a final polish pass==. They're part of what makes something finished.",
-    "Right now I want a team that'll **push back on my assumptions** and hand me problems slightly bigger than I'm comfortable with.",
+    "I'm an **IT service desk analyst** with hands-on L1 experience in endpoint security. At Infotact Solutions I was the first point of contact for **10–20 security alerts and incidents a day** — triaging each one, logging and tracking it in Jira, and escalating the critical ones to internal IT teams.",
+    "Day to day that means troubleshooting Windows 10/11, Office and Outlook, hardware and networks; managing user accounts and password resets in Active Directory and Microsoft 365; and ==writing down what I found==, so the next similar case gets resolved faster.",
+    "Before that I was a backend intern at Heuristic Technopark, debugging APIs across **5+ projects** and cutting latency by 20%. I still build — a CRM, a real-estate platform, an AI assistant that fails over between providers — so I understand the systems behind the tickets.",
+    "I support users in **English, Hindi and Marathi**, and I'm available for rotational and night shifts.",
   ],
   available: true,
-  availabilityNote: "Open to full-time roles and freelance",
+  availabilityNote: "Open to service desk and technical support roles",
 } as const;
 
 export const socials = [
@@ -58,11 +58,11 @@ export const whatsappHref = `https://wa.me/${profile.whatsapp.number}?text=${enc
   profile.whatsapp.prefill,
 )}`;
 
-/** Small numbers under the hero. Delete any you don't want to claim yet. */
+/** Small numbers under the hero — each one comes straight from the resume. */
 export const stats = [
-  { value: "7+", label: "Projects shipped" },
-  { value: "15+", label: "Technologies" },
-  { value: "2+", label: "Years building" },
+  { value: "10–20", label: "Alerts handled a day" },
+  { value: "20%", label: "Lower API latency" },
+  { value: "6", label: "Certifications" },
 ];
 
 /* ── Projects ──────────────────────────────────────────────── */
@@ -129,49 +129,47 @@ export type Project = {
 };
 
 /**
- * ⚠ AI-DRAFTED CASE STUDIES — titles are your real projects, but I only had
- * the names (from your checklist), not the actual details. Everything below
- * — problem, solution, stack choices, the numbers, the "what I'd change"
- * — is my plausible best guess from the name alone, written in your voice,
- * NOT verified fact. Treat this as a first draft to correct, not a
- * transcript of what you actually built.
- *
- * Before this goes anywhere someone might ask you about specifics (an
- * interview, a client), read each one and fix anything that isn't true —
- * the real stack, the real problem, the real trade-off you made. Same
- * `summary`/`tags`/`year` fields as before still need your input too.
+ * Project details come from the resume (CRM, real-estate platform, AI
+ * assistant) and from the live sites and repo (Neurofence). Nothing here is
+ * invented: a project without a case study simply doesn't have enough real
+ * detail to write one yet.
  */
 export const projects: Project[] = [
   {
-    slug: "media-os",
-    title: "Media OS",
-    client: "Personal project",
-    year: "20XX",
+    slug: "sai-space-crm",
+    title: "Sai Space Realty CRM",
+    client: "Sai Space Realty",
+    year: "2026 — Present",
     summary:
-      "A media library built on **tags and collections instead of folders** — searchable metadata, thumbnail-first browsing, one canonical asset per version.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL"],
+      "An internal **CRM** for a real-estate team — leads, site visits, bookings and team tracking — secured with **role-based access and JWT authentication**.",
+    tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "Prisma"],
+    href: "https://sai-space-crm.vercel.app/",
+    image: "/work/sai-space-crm.jpg",
     featured: true,
-    theme: { icon: "media", accent: "#7c6fd6" },
+    theme: { icon: "kanban", accent: "#1f4e8c" },
     caseStudy: {
-      role: "Design, frontend, and the media pipeline",
+      role: "Full stack — API, access control and deployment",
       problem:
-        "Small teams end up with footage and assets spread across drives, chat threads, and a dozen \"FINAL_v3\" filenames. Nobody can tell which cut is actually final, and ==finding a specific clip from three months ago takes longer than reshooting it==.\n\nA folder tree assumes you already know where you put something. Most people don't.",
+        "A real-estate team needs one place to track **leads, site visits, bookings and who on the team is doing what**. Because it holds client data, it can't be an open dashboard — every screen and every API route has to know who's asking.\n\nAnd once it's live, ==production breaks in ways local never does==.",
       solution:
-        "**Tags and collections instead of folders.** Every asset gets searchable metadata at upload — project, type, status — so the same clip can live in three collections without three copies.\n\nThe browser is thumbnail-first and scrubs on hover, so you can identify a take without opening it. Version history sits on the asset itself: one canonical item, a stack of versions underneath, ==never a duplicate file with a different name==.",
+        "Access is **role-based**, with **JWT authentication** securing the internal API and the dashboard. Accounts are created by an admin — there's no public sign-up.\n\nEvery release is tested first: the app runs in a **Docker test environment** before each deployment to **Railway**, which keeps setups consistent and reproducible.\n\nWhen production did break, each failure was diagnosed and fixed: **database connection errors**, **CORS failures**, and a **breaking software update** — resolved by ==rolling back to a stable version (Prisma v6.19.3)==.",
       stack: [
-        { name: "Next.js", why: "Server-rendered library views stay fast even paging through a few thousand thumbnails." },
-        { name: "TypeScript", why: "Asset metadata has real shape — type, status, version — worth enforcing end to end." },
-        { name: "PostgreSQL", why: "Tags and collections are a many-to-many relationship. That's a database problem, not a file-system one." },
-        { name: "Object storage (S3-compatible)", why: "Keeps large media out of the database, behind signed URLs instead of public paths." },
-        { name: "Tailwind CSS", why: "A dense, thumbnail-heavy interface needed tight spacing more than custom components." },
+        { name: "Node.js + Express", why: "The API layer, with JWT-protected routes." },
+        { name: "TypeScript", why: "The language for the backend." },
+        { name: "PostgreSQL (Supabase)", why: "The database, hosted on Supabase." },
+        { name: "Prisma", why: "Database access — pinned back to v6.19.3 after a breaking update." },
+        { name: "React + Vite", why: "The installable web app that sits behind the login." },
+        { name: "Docker + Railway", why: "Docker for the pre-deploy test environment; Railway for deployment." },
       ],
       summary:
-        "A media library built around **tags and collections, not folders** — searchable metadata at upload, thumbnail-first browsing, and one canonical asset per version instead of a graveyard of duplicates.",
+        "An internal **CRM** for a real-estate team: role-based access and JWT auth, a Docker test environment before every Railway deploy, and the production fixes — connection errors, CORS, a breaking Prisma update — that came with running it live.",
       conclusion:
-        "Treating organization as the actual product — not a folder tree bolted onto storage — was the right call early, before the library filled up with content nobody could find again.\n\n==What I'd tighten next==: bulk tagging on import, since tagging one file at a time doesn't survive contact with a real shoot's worth of footage.",
+        "The most instructive failure was the breaking update: the fix was ==rolling back to a known-good version== (Prisma v6.19.3), not patching forward on a live system.\n\nRunning the app in a **Docker test environment** before each deployment keeps setups consistent and reproducible — so what's tested is what ships.",
       images: [
-        { caption: "Library — thumbnail grid with collection filters" },
-        { caption: "Asset detail — version history" },
+        {
+          src: "/work/sai-space-crm.jpg",
+          caption: "Sign-in screen — accounts are created by an admin",
+        },
       ],
     },
   },
@@ -179,14 +177,47 @@ export const projects: Project[] = [
     slug: "sai-space-realty",
     title: "Sai Space Realty",
     client: "Real estate · Pune",
-    year: "2026",
+    year: "Aug 2026",
     summary:
-      "A **real-estate advisory website** for buying, leasing and investing in property across India — searchable listings, category browsing, enquiries and WhatsApp contact, with an admin area behind it.",
-    tags: ["Next.js", "Tailwind CSS", "Supabase"],
+      "A **real-estate advisory website** for buying, leasing and investing in property across India — with a **custom admin panel** so non-technical staff can update listings, blog posts and pages themselves.",
+    tags: ["Next.js", "Tailwind CSS", "PostgreSQL (Supabase)"],
     href: "https://saispacerealty.com",
     image: "/work/sai-space-realty.jpg",
     featured: true,
     theme: { icon: "home", accent: "#c4553f" },
+    caseStudy: {
+      role: "Full stack — public site, admin panel and data layer",
+      problem:
+        "A real-estate site is only useful while its **listings are current** — and they change constantly. If every new property, blog post or page edit needs a developer and a code deployment, ==the website quietly falls behind the business==.",
+      solution:
+        "A **custom admin panel** lets non-technical users update listings, blog posts and pages on their own — no developer, no deployment. The admin area is secured with **session-based login and route protection**.\n\nContent originally lived in **JSON files**. It moved to a **PostgreSQL database (Supabase)** with ==no changes to application code==, so the migration was invisible to the site.",
+      stack: [
+        { name: "Next.js", why: "The public site, and the routes behind the admin login." },
+        { name: "Tailwind CSS", why: "Styling for the public site." },
+        { name: "PostgreSQL (Supabase)", why: "Where listings, posts and pages live now, after moving off JSON files. Uploaded images sit in Supabase storage." },
+        { name: "Session-based login", why: "Protects the admin area, with route protection." },
+      ],
+      summary:
+        "A real-estate website its owners can run themselves: a **custom admin panel** for listings, blog posts and pages, behind session-based login — backed by PostgreSQL after a migration off JSON files that needed no application code changes.",
+      conclusion:
+        "The migration is the part worth remembering: moving storage from JSON files to PostgreSQL ==without touching application code== is what you get when the data layer is kept separate from the rest of the app.\n\nThe bigger win is for the client — content updates no longer wait on a developer.",
+      images: [
+        {
+          src: "/work/sai-space-realty.jpg",
+          caption: "Homepage — search by city, locality or project",
+        },
+      ],
+    },
+  },
+  {
+    slug: "secure-ai-assistant",
+    title: "Secure AI Assistant Architecture",
+    client: "AI backend",
+    year: "Nov 2025 — Dec 2025",
+    summary:
+      "An AI assistant backend that **keeps answering when a provider fails** — error handling and automatic failover between the OpenAI and Gemini APIs, covered by Pytest and Unittest suites.",
+    tags: ["Python", "OpenAI API", "Gemini API", "Pytest"],
+    theme: { icon: "focus", accent: "#7c6fd6" },
   },
   {
     slug: "neurofence",
@@ -199,7 +230,6 @@ export const projects: Project[] = [
     href: "https://nerofence-2ooz.vercel.app/",
     repo: "https://github.com/moreyash007/nerofence",
     image: "/work/neurofence.jpg",
-    featured: true,
     theme: { icon: "focus", accent: "#3f9e7a" },
     caseStudy: {
       role: "Scanner pipeline, desktop app and report viewer",
@@ -222,111 +252,6 @@ export const projects: Project[] = [
           src: "/work/neurofence-report.jpg",
           caption: "Report viewer — verdict, score breakdown and activation heatmap (sample report)",
         },
-      ],
-    },
-  },
-  {
-    slug: "sai-space-crm",
-    title: "Sai Space Realty CRM",
-    client: "Sai Space Realty",
-    year: "2026",
-    summary:
-      "An internal **CRM for a real-estate team** — leads, site visits, bookings and team tracking in one installable app, behind admin-managed logins.",
-    tags: ["React", "Vite", "Supabase", "Tailwind CSS"],
-    href: "https://sai-space-crm.vercel.app/",
-    image: "/work/sai-space-crm.jpg",
-    theme: { icon: "kanban", accent: "#1f4e8c" },
-  },
-  {
-    slug: "barber-shop",
-    title: "Barber Shop",
-    client: "Personal project",
-    year: "20XX",
-    summary:
-      "A real-time booking calendar shared between online bookings and walk-ins, with SMS reminders cutting no-shows.",
-    tags: ["Next.js", "PostgreSQL", "Twilio"],
-    theme: { icon: "barber", accent: "#3a4a5c" },
-    caseStudy: {
-      role: "Full stack — booking logic and calendar UI",
-      problem:
-        "Walk-ins and online bookings collide constantly without a shared source of truth — a barber double-booked on paper looks fine right up until two clients arrive at once. ==No-shows are expensive, and nobody was tracking those either==.",
-      solution:
-        "One real-time calendar per barber, so an online booking instantly blocks that slot for walk-ins too. Clients get a reminder before their appointment, and **no-show history quietly informs which slots get held with a deposit** versus booked freely.\n\nThe booking flow is three taps — service, barber, time — because a client comparing five barbershop apps at 11pm will bounce off anything longer.",
-      stack: [
-        { name: "Next.js", why: "Booking pages need to be fast on mobile — most bookings happen on a phone, one-handed." },
-        { name: "PostgreSQL", why: "Availability is a real scheduling problem — overlapping slots and per-barber calendars need actual constraints." },
-        { name: "Node.js", why: "Reminder scheduling runs as background jobs, decoupled from the request that created the booking." },
-        { name: "Twilio (SMS)", why: "Email reminders get ignored; a text the morning of an appointment is what actually cuts no-shows." },
-      ],
-      summary:
-        "A **real-time booking calendar** shared between online bookings and walk-ins, with SMS reminders and no-show history informing which slots need a deposit.",
-      conclusion:
-        "Making walk-ins and online bookings share one calendar — instead of two systems someone has to reconcile by hand — was the decision that actually stopped double-bookings.\n\n==Next==: letting a client rebook their usual barber and slot in two taps, since that's most of what a regular actually wants.",
-      images: [
-        { caption: "Booking flow — service, barber, time" },
-        { caption: "Barber's day view" },
-      ],
-    },
-  },
-  {
-    slug: "jira-clone",
-    title: "Jira Clone",
-    client: "Personal project",
-    year: "20XX",
-    summary:
-      "A kanban clone built to learn the **relational model** underneath a real project-management tool, not just the drag-and-drop.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL"],
-    theme: { icon: "kanban", accent: "#3b7dd8" },
-    caseStudy: {
-      role: "Full stack — learning project",
-      problem:
-        "Understanding how a real project-management tool models its data — boards, sprints, issue types — is faster to learn by building one than by reading about one. ==Most tutorials stop at a kanban board with three columns==; the interesting part is everything underneath it.",
-      solution:
-        "A kanban board with drag-and-drop, issue types, and sprints, but the actual point was **getting the relational model right** — issues belong to epics, epics belong to sprints, and moving a card is a tracked status change, not just a DOM reorder.\n\nFeature breadth was deliberately capped so the data layer could be correct rather than wide.",
-      stack: [
-        { name: "Next.js", why: "Board and backlog views share the same issue data without a separate API layer to keep in sync." },
-        { name: "TypeScript", why: "Issue → epic → sprint relationships are easy to get subtly wrong without types." },
-        { name: "PostgreSQL", why: "A real relational schema for issues, epics and sprints — the part actual PM tools get right and tutorials skip." },
-        { name: "dnd-kit", why: "Drag-and-drop that persists a real status change, not a visual reorder that resets on refresh." },
-      ],
-      summary:
-        "A kanban clone built to **learn the data model**, not just the drag-and-drop — issues, epics and sprints as a real relational schema, with status changes tracked as history.",
-      conclusion:
-        "Capping the feature list early was the right call — a correct three-column board taught more than a half-working ten-column one would have.\n\n==Learning project, labelled honestly==: it clones the mechanics, not the years of edge cases the real thing has actually solved.",
-      images: [
-        { caption: "Board — drag-and-drop issue status" },
-        { caption: "Backlog — issues grouped by epic" },
-      ],
-    },
-  },
-  {
-    slug: "itsm",
-    title: "ITSM",
-    client: "Personal project",
-    year: "20XX",
-    summary:
-      "A lightweight IT service-management tool — four-state ticket lifecycle, SLA timers that actually escalate, sized for a small team.",
-    tags: ["Next.js", "PostgreSQL", "Node.js"],
-    theme: { icon: "ticket", accent: "#6b7280" },
-    caseStudy: {
-      role: "Full stack — ticketing and SLA logic",
-      problem:
-        "Enterprise ITSM tools are built for organizations with a dedicated admin to configure them. A small IT team just wants ==a ticket queue that doesn't require a training session to use==.",
-      solution:
-        "A ticket lifecycle kept to four states — open, in progress, resolved, closed — with **SLA timers that actually escalate** instead of displaying a countdown nobody checks. A minimal knowledge base sits next to the queue so common fixes get linked instead of re-typed.\n\nRole-based access is two roles, not twelve, because that's what a small team actually has.",
-      stack: [
-        { name: "Next.js", why: "The ticket queue and knowledge base share one app, so linking an article to a ticket is one lookup, not a context switch." },
-        { name: "PostgreSQL", why: "SLA timers and escalation rules need reliable, queryable timestamps — not something to fake client-side." },
-        { name: "Node.js", why: "A background job checks SLA breaches on a schedule and fires escalations independently of anyone having the app open." },
-        { name: "Role-based access (custom)", why: "Two roles — requester and agent — covers what a small team needs without a permissions system to maintain." },
-      ],
-      summary:
-        "A **lightweight ITSM** — four-state ticket lifecycle, SLA timers that actually escalate, and a knowledge base linked directly into tickets, sized for a small IT team instead of an enterprise one.",
-      conclusion:
-        "Keeping SLA escalation server-driven rather than a client-side countdown was the detail that made it trustworthy — a timer nobody enforces is just decoration.\n\n==Next==: auto-suggesting a knowledge-base article from the ticket's text, since most tickets turn out to repeat the same handful of fixes.",
-      images: [
-        { caption: "Ticket queue with SLA status" },
-        { caption: "Ticket detail — linked knowledge base article" },
       ],
     },
   },
@@ -353,8 +278,6 @@ export const techStack: { group: string; items: Tech[] }[] = [
       { name: "React", icon: "devicon-react-original", color: "#61dafb" },
       { name: "Next.js", icon: "devicon-nextjs-plain", color: "#ffffff" },
       { name: "Tailwind CSS", icon: "devicon-tailwindcss-original", color: "#38bdf8" },
-      { name: "Redux", icon: "devicon-redux-original", color: "#a67ee8" },
-      { name: "Sass", icon: "devicon-sass-original", color: "#cc6699" },
       { name: "Vite", icon: "devicon-vitejs-plain", color: "#ffdd35" },
     ],
   },
@@ -365,40 +288,30 @@ export const techStack: { group: string; items: Tech[] }[] = [
       { name: "Express", icon: "devicon-express-original", color: "#ffffff" },
       { name: "Python", icon: "devicon-python-plain", color: "#ffd845" },
       { name: "Django", icon: "devicon-django-plain", color: "#44b78b" },
-      { name: "Flask", icon: "devicon-flask-original", color: "#ffffff" },
-      { name: "Java", icon: "devicon-java-plain", color: "#ea2d2e" },
-      { name: "Spring", icon: "devicon-spring-original", color: "#5fb832" },
-      { name: "PHP", icon: "devicon-php-plain", color: "#9ba3e0" },
-      { name: "GraphQL", icon: "devicon-graphql-plain", color: "#e434aa" },
-      { name: "Socket.IO", icon: "devicon-socketio-original", color: "#ffffff" },
+      { name: "Pytest", icon: "devicon-pytest-plain", color: "#009fe3" },
     ],
   },
   {
     group: "Data",
     items: [
-      { name: "MongoDB", icon: "devicon-mongodb-plain", color: "#4faa41" },
       { name: "PostgreSQL", icon: "devicon-postgresql-plain", color: "#6c9fd1" },
-      { name: "MySQL", icon: "devicon-mysql-original", color: "#4479a1" },
-      { name: "Redis", icon: "devicon-redis-plain", color: "#e8503a" },
-      { name: "Firebase", icon: "devicon-firebase-plain", color: "#ffa000" },
       { name: "Supabase", icon: "devicon-supabase-plain", color: "#3ecf8e" },
       { name: "Prisma", icon: "devicon-prisma-original", color: "#8ea6c8" },
     ],
   },
   {
-    group: "Tooling & Infra",
+    group: "Tooling & Cloud",
     items: [
       { name: "Git", icon: "devicon-git-plain", color: "#f34f29" },
       { name: "GitHub", icon: "devicon-github-original", color: "#ffffff" },
       { name: "Docker", icon: "devicon-docker-plain", color: "#019bc6" },
-      { name: "Kubernetes", icon: "devicon-kubernetes-plain", color: "#326ce5" },
+      { name: "VS Code", icon: "devicon-vscode-plain", color: "#3c99d4" },
+      { name: "Jira", icon: "devicon-jira-plain", color: "#2684ff" },
       { name: "AWS", icon: "devicon-amazonwebservices-plain-wordmark", color: "#ff9900" },
+      { name: "Azure", icon: "devicon-azure-plain", color: "#0089d6" },
+      { name: "Google Cloud", icon: "devicon-googlecloud-plain", color: "#4285f4" },
       { name: "Vercel", icon: "devicon-vercel-original", color: "#ffffff" },
-      { name: "Nginx", icon: "devicon-nginx-original", color: "#00b74a" },
-      { name: "Linux", icon: "devicon-linux-plain", color: "#ffffff" },
-      { name: "Jest", icon: "devicon-jest-plain", color: "#c2557a" },
-      { name: "Postman", icon: "devicon-postman-plain", color: "#f37036" },
-      { name: "Figma", icon: "devicon-figma-plain", color: "#f24e1e" },
+      { name: "Railway", icon: "devicon-railway-original", color: "#ffffff" },
     ],
   },
 ];
@@ -410,24 +323,33 @@ export type ExperienceEntry = {
   org: string;
   period: string;
   description?: string;
+  /** Bullet points shown under the role. */
+  highlights?: string[];
 };
 
 export const experience: ExperienceEntry[] = [
   {
-    // LinkedIn's role title says "Python Developer"; the description on the
-    // same entry says "Full-Stack Developer" — kept both as literally shown.
-    // Worth reconciling on LinkedIn if one is stale.
-    role: "Python Developer",
-    org: "Vyatirikht · Freelance",
-    period: "Jan 2025 — Present",
-    description:
-      "Full-stack developer role — designing, developing and maintaining web applications and digital products across frontend and backend systems.",
+    role: "Security Admin Associate L1",
+    org: "Infotact Solutions, Bangalore",
+    period: "Jun 2026 — Aug 2026",
+    highlights: [
+      "Handled 10–20 security alerts and incidents per day as the first point of contact, triaging each one, logging and tracking it in Jira, and escalating critical incidents to internal IT teams to keep response times low.",
+      "Monitored the endpoint virus detection system to scan, identify and quarantine malicious files, resolving threats at the endpoint level before they could spread across the network.",
+      "Maintained and updated virus definitions and detection rules, keeping user systems protected and minimizing downtime and disruption for end users.",
+      "Documented investigation findings and resolution steps for each incident, giving the team a reference to resolve similar cases faster.",
+    ],
   },
   {
-    role: "Python Developer",
-    org: "Heuristic Technopark Pvt Ltd · Internship",
+    role: "IT and Backend Developer Intern",
+    org: "Heuristic Technopark, Nashik",
     period: "Jan 2023 — Apr 2023",
-    description: "Python, Django, and related backend work.",
+    highlights: [
+      "Debugged and resolved application and API issues across 5+ concurrent projects, reducing API latency by 20%.",
+      "Automated debugging routines and data-processing workflows with reusable Python scripts, cutting manual effort and shortening the time to fix issues.",
+      "Set up and standardised working environments with Git, GitHub, Docker and CI/CD pipelines, keeping configurations consistent and reliable for the whole team.",
+      "Wrote and maintained technical documentation for REST API endpoints so other team members could integrate and troubleshoot services on their own.",
+      "Worked in an Agile team (daily stand-ups, sprint planning), coordinating with teammates to clear blockers and deliver on schedule.",
+    ],
   },
 ];
 
@@ -438,13 +360,25 @@ export type EducationEntry = {
   detail?: string;
 };
 
-/** From the Education section of the LinkedIn profile. */
+/** From the resume. */
 export const education: EducationEntry[] = [
   {
-    degree: "Bachelor of Computer Applications (BCA), Computer Programming",
-    school: "KECS Moolji Jaitha College",
-    period: "Oct 2020 — Nov 2024",
-    detail: "Grade 8.40 · Python, Django",
+    degree: "Bachelor of Computer Applications (BCA)",
+    school: "KCE Society's Moolji Jaitha College, Jalgaon",
+    period: "2020 — 2024",
+    detail: "CGPA 8.40",
+  },
+  {
+    degree: "Class XII (HSC)",
+    school: "J.E. School and Jr. College, Muktainagar",
+    period: "2019 — 2020",
+    detail: "51.54%",
+  },
+  {
+    degree: "Class X (SSC)",
+    school: "J.E. School, Muktainagar",
+    period: "2017 — 2018",
+    detail: "50.60%",
   },
 ];
 
@@ -462,50 +396,117 @@ export type Certification = {
 export const certifications: Certification[] = [
   {
     name: "Junior Cybersecurity Analyst Career Path",
-    issuer: "Cisco",
-    date: "Sep 2025",
+    issuer: "Cisco Networking Academy",
+    date: "2025",
   },
   {
-    name: "AI Aware Badge - AI For All",
-    issuer: "United Latino Students Association",
-    date: "Sep 2025",
-    // Shown on LinkedIn as this literal string, not a normal-looking ID —
-    // worth checking the badge issuer's page in case it's a display bug.
-    credentialId: "U2FsdGVkX1p1L2u3SyoOs1L2a3S4h6GTiys1L2a3S4hyA4q1iYwkxnys1L2a3S4huDomBQqrYe1Q2uAl",
-  },
-  {
-    name: "Certificate of Attendance",
-    issuer: "Hacker School (a subsidiary of Cartel Software Pvt. Ltd.)",
-    date: "Feb 2025",
+    name: "Certified Ethical Hacker v13 (Certificate of Attendance)",
+    issuer: "Hacker School, Cartel Software Pvt. Ltd. (EC-Council)",
+    date: "2025",
     credentialId: "743544",
   },
   {
-    // Title/issuer as entered on LinkedIn — likely swapped by mistake there
-    // (reads like "Hacking School, a unit of One Byte Labs"). Fix on
-    // LinkedIn and here if so.
-    name: "A unit of one byte labs",
-    issuer: "Hacking School",
-    date: "Aug 2025",
-  },
-  {
-    name: "Machine Learning I",
-    issuer: "Columbia+",
-    date: "Aug 2025",
-    href: "https://badges.plus.columbia.edu/d12c69f8-e206-470e-97c8-91cecf0e1bef",
-    credentialId: "159358790",
-  },
-  {
-    name: "Deloitte Australia - Cyber Job Simulation",
-    issuer: "Forage",
-    date: "Feb 2025",
+    name: "Cyber Job Simulation",
+    issuer: "Deloitte (Forage)",
+    date: "2025",
     href: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/E9pA6qsdbeyEkp3ti_9PBTqmSxAf6zZTseP_S5ztc9auXn8crnnLv_1740171237739_completion_certificate.pdf",
     credentialId: "WByXrdxBKPJwCJ9bi",
   },
   {
-    name: "Tata Group - Cybersecurity Analyst Job Simulation",
-    issuer: "Forage",
-    date: "Dec 2024",
+    name: "Cybersecurity Analyst Simulation",
+    issuer: "TATA (Forage)",
+    date: "2024",
     href: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/ifobHAoMjQs9s6bKS/gmf3ypEXBj2wvfQWC_ifobHAoMjQs9s6bKS_S5ztc9auXn8crnnLv_1735122467964_completion_certificate.pdf",
     credentialId: "pHqcGBkFhTQRh7pDc",
+  },
+  {
+    name: "Machine Learning I",
+    issuer: "Columbia+",
+    date: "2025",
+    href: "https://badges.plus.columbia.edu/d12c69f8-e206-470e-97c8-91cecf0e1bef",
+    credentialId: "159358790",
+  },
+  {
+    name: "AI For All",
+    issuer: "United Latino Students Association",
+    date: "2025",
+  },
+];
+
+/* ── Core skills (service desk focus) ───────────────────────── */
+
+export type SkillGroup = { group: string; items: string[] };
+
+/** Straight from the resume's Core Skills and Languages sections. */
+export const coreSkills: SkillGroup[] = [
+  {
+    group: "IT support",
+    items: [
+      "Service desk support",
+      "Technical support",
+      "End-user support",
+      "Incident management",
+      "Ticket logging and tracking (Jira)",
+      "Troubleshooting",
+      "Root cause analysis",
+      "Escalation management",
+      "SLA adherence",
+      "Knowledge base articles",
+    ],
+  },
+  {
+    group: "Systems & software",
+    items: [
+      "Windows 10/11 installation and troubleshooting",
+      "Drivers and updates",
+      "Microsoft Office",
+      "Outlook",
+      "Microsoft 365",
+    ],
+  },
+  {
+    group: "Users & access",
+    items: [
+      "Active Directory",
+      "Microsoft 365 administration",
+      "User account creation",
+      "Password resets",
+      "Role-based access control (RBAC)",
+    ],
+  },
+  {
+    group: "Hardware",
+    items: ["PC assembly", "RAM and SSD replacement", "Laptop and printer troubleshooting"],
+  },
+  {
+    group: "Networking",
+    items: ["IP addressing", "DNS", "DHCP", "Wi-Fi and LAN troubleshooting"],
+  },
+  {
+    group: "Security",
+    items: [
+      "Endpoint security",
+      "Antivirus and malware removal",
+      "Security alert monitoring",
+      "Threat triage",
+    ],
+  },
+  {
+    group: "ITIL (foundational)",
+    items: ["Incident management", "Problem management", "Change management"],
+  },
+  {
+    group: "Working style",
+    items: [
+      "Written and verbal communication",
+      "Customer service",
+      "Teamwork",
+      "Problem solving",
+      "Time management",
+    ],
+  },
+  {
+    group: "Languages",
+    items: ["English (professional)", "Hindi (fluent)", "Marathi (fluent)"],
   },
 ];

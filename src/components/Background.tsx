@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import {
   certifications,
+  coreSkills,
   education,
   experience,
   type Certification,
@@ -20,11 +21,38 @@ export function Background() {
     >
       <SectionHeading
         eyebrow="04 — Background"
-        title="Experience, education, credentials."
+        title="Skills, experience, credentials."
         id="background-heading"
       />
 
       <div className="mt-20 space-y-20">
+        {coreSkills.length > 0 && (
+          <div>
+            <GroupLabel>Core skills</GroupLabel>
+            <div className="mt-8">
+              {coreSkills.map((skill, index) => (
+                <Reveal key={skill.group} delay={index * 0.03}>
+                  <div className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-line-soft py-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
+                    <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted sm:pt-1.5">
+                      {skill.group}
+                    </h4>
+                    <ul className="flex flex-wrap gap-2">
+                      {skill.items.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-md border border-line-soft bg-subtle px-2.5 py-1 text-[13px] leading-snug text-ink-soft"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
+
         {experience.length > 0 && (
           <div>
             <GroupLabel>Experience</GroupLabel>
@@ -44,6 +72,18 @@ export function Background() {
                         <p className="mt-3 max-w-[58ch] leading-relaxed text-ink-muted">
                           {entry.description}
                         </p>
+                      )}
+                      {entry.highlights && entry.highlights.length > 0 && (
+                        <ul className="mt-4 max-w-[62ch] space-y-2.5">
+                          {entry.highlights.map((point) => (
+                            <li
+                              key={point}
+                              className="relative pl-4 text-[15px] leading-relaxed text-ink-muted before:absolute before:left-0 before:top-[0.72em] before:size-1 before:rounded-full before:bg-ink-muted/60"
+                            >
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
                       )}
                     </div>
                   </li>

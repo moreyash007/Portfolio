@@ -1,7 +1,8 @@
 # Portfolio — Yash More
 
-Single-page full-stack developer portfolio. Next.js 16, React 19, TypeScript,
-Tailwind CSS v4, Framer Motion.
+Single-page portfolio for an IT service desk / technical support / endpoint
+security profile, with the development projects behind it. Next.js 16, React 19,
+TypeScript, Tailwind CSS v4, Framer Motion.
 
 ```bash
 npm run dev
@@ -19,23 +20,25 @@ npm run dev
 | The three numbers under the hero | `stats` |
 | Work grid + case studies | `projects` |
 | Tech stack wall | `techStack` |
-| Jobs | `experience` |
+| Service-desk skills, languages | `coreSkills` |
+| Jobs (with bullet points) | `experience` |
 | Education | `education` |
 | Certifications | `certifications` |
 
-### ⚠ Still needs your real data
+### Where the content comes from
 
-`experience`, `education` and `certifications` come from the LinkedIn profile.
-**Four projects are still drafts**: Media OS, Barber Shop, Jira Clone and ITSM
-have placeholder years (`20XX`) and summaries, tags and case studies written from
-the project name alone — not from what was actually built. Replace them with real
-details. Neurofence, Sai Space Realty and Sai Space Realty CRM are sourced from
-the real repo / live sites; the two Sai Space projects have no case study yet. The
-CRM sits behind a login, so its card uses the public login screen.
+Everything is aligned to the **IT Service Desk resume**: headline, About, stats
+(10–20 alerts a day, 20% lower API latency, 6 certifications), experience, core
+skills, education and certifications. The tech wall only lists tools that
+appear on the resume or in a verified live project.
 
-The About paragraphs are written prose, not lorem ipsum, but they were written
-without knowing your specifics — no invented employers, dates, or numbers. Swap
-in the real project that hooked you and they'll read as unmistakably yours.
+Projects: the CRM, the real-estate platform and the AI assistant are from the
+resume; Neurofence is from its GitHub repo. The CRM sits behind a login, so its
+card uses the public sign-in screen. The AI assistant card has no case study — the
+resume gives two bullet points, not enough for one.
+
+The About copy only states things the resume states. If the resume changes,
+change `profile.about`, `stats` and `experience` with it.
 
 ### Adding project images
 
@@ -249,6 +252,5 @@ Everything prerenders as static HTML — there is no server runtime to pay for.
 
 - [ ] **Wire enquiry storage** — submissions are currently logged and dropped
 - [ ] Set `ENQUIRY_TO_EMAIL`, `ENQUIRY_PHONE`, `NEXT_PUBLIC_SITE_URL` on the host
-- [ ] Replace the drafted summaries, years and case studies for Media OS, Barber Shop, Jira Clone and ITSM with real details
-- [ ] Add in-app CRM screenshots (use demo data, never real client leads) to `public/work/`
-- [ ] Add real screenshots to `public/work/`
+- [ ] Add in-app CRM screenshots (demo data only — never real client leads) to `public/work/`
+- [ ] Add a screenshot of the AI assistant, if there's something to show
